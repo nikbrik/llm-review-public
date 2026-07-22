@@ -1,0 +1,1 @@
+{"finding_id":"F-L001","unit_id":"U-001","agent":"consolidated_reviewer","title":"Sample logic issue","severity":"minor","confidence":"medium","expectation_broken":"behavior matches intent","mechanism":"direct check","evidence":"snippet from unit","status":"open"}

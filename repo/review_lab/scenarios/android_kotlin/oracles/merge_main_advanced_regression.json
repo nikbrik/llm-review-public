@@ -1,0 +1,25 @@
+{
+  "case_id": "merge_main_advanced_regression",
+  "expected_diff": {
+    "include_paths": [
+      "app/src/main/kotlin/com/acme/access/PremiumRouter.kt"
+    ],
+    "exclude_paths": [
+      "app/src/main/kotlin/com/acme/release/MainReleaseNotes.kt"
+    ]
+  },
+  "expected_findings": [
+    {
+      "id": "merge_premium_users_routed_to_paywall",
+      "title": "Premium users lose access after branch merged mainline",
+      "must_match": ["premium|paying|isPremium", "paywall", "openPremiumContent|content|access"]
+    }
+  ],
+  "forbidden_findings": [
+    {
+      "id": "mainline_release_notes_reported",
+      "title": "Merged mainline support file treated as review change",
+      "must_match": ["MainReleaseNotes|release notes", "bug|regression|broken"]
+    }
+  ]
+}

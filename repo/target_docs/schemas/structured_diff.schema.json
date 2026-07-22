@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "structured_diff.schema.json",
+  "title": "StructuredDiff",
+  "description": "Machine-readable review input diff for mapper (English enums)",
+  "type": "object",
+  "required": ["schema_version", "commits", "files"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": ["1"]
+    },
+    "commits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["full_hash", "short_hash", "author", "subject", "date"],
+        "additionalProperties": false,
+        "properties": {
+          "full_hash": { "type": "string" },
+          "short_hash": { "type": "string" },
+          "author": { "type": "string" },
+          "subject": { "type": "string" },
+          "date": { "type": "string" }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "status", "hunks"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string" },
+          "old_path": { "type": ["string", "null"] },
+          "status": {
+            "type": "string",
+            "enum": ["added", "modified", "deleted", "renamed", "copied"]
+          },
+          "language": { "type": ["string", "null"] },
+          "lines_added": { "type": "integer", "minimum": 0 },
+          "lines_removed": { "type": "integer", "minimum": 0 },
+          "hunks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["header", "lines"],
+              "additionalProperties": false,
+              "properties": {
+                "header": { "type": "string" },
+                "old_start": { "type": "integer", "minimum": 0 },
+                "old_count": { "type": "integer", "minimum": 0 },
+                "new_start": { "type": "integer", "minimum": 0 },
+                "new_count": { "type": "integer", "minimum": 0 },
+                "lines": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["type", "text"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": ["added", "removed", "context"]
+                      },
+                      "old_line": { "type": ["integer", "null"], "minimum": 1 },
+                      "new_line": { "type": ["integer", "null"], "minimum": 1 },
+                      "text": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

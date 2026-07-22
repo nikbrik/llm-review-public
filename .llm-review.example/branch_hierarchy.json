@@ -1,0 +1,13 @@
+{
+  "default_bases": ["develop", "master", "main"],
+  "parents": [
+    {
+      "branches": ["develop"],
+      "parent_candidates": ["master"]
+    },
+    {
+      "branches": ["feature/*", "bugfix/*", "tests/*"],
+      "parent_candidates": ["develop"]
+    }
+  ]
+}

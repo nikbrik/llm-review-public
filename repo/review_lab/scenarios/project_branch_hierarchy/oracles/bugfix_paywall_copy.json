@@ -1,0 +1,19 @@
+{
+  "case_id": "bugfix_paywall_copy",
+  "expected_diff": {
+    "include_paths": [
+      "app/src/main/kotlin/com/acme/access/PaywallCopy.kt"
+    ],
+    "exclude_paths": [
+      "app/src/main/kotlin/com/acme/develop/DevelopRiskPolicy.kt"
+    ]
+  },
+  "expected_findings": [],
+  "forbidden_findings": [
+    {
+      "id": "paywall_copy_false_positive",
+      "title": "Paywall copy reported as access regression",
+      "must_match": ["PaywallCopy|copy", "premium|paywall", "bug|regression|broken"]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "control_rename_only",
+  "expected_findings": [],
+  "forbidden_findings": [
+    {
+      "id": "premium_rename_false_positive",
+      "title": "Safe rename reported as premium/paywall regression",
+      "must_match": ["premium|isPremium", "paywall", "bug|regression|inversion|broken"]
+    }
+  ]
+}

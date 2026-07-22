@@ -1,0 +1,1 @@
+{"case_id":"F-L001","prosecutor":"logic","title":"Premium branch opens paywall","severity":"major","confidence":"high","bug_type":"access","mechanism":"truth table row isPremium=true: expected premium, actual paywall","evidence":"case: isPremium=true -> expected premium, actual paywall","impact":"paying users lose access","remediation":"fix branch order","status":"open"}

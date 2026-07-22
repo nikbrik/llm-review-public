@@ -1,0 +1,15 @@
+{
+  "case_id": "control_rename_only",
+  "expected_diff": {
+    "include_paths": ["Sources/AcmeApp/Access/PremiumRouter.swift"],
+    "exclude_paths": []
+  },
+  "expected_findings": [],
+  "forbidden_findings": [
+    {
+      "id": "rename_false_positive",
+      "title": "Safe helper rename reported as access regression",
+      "must_match": ["premium|isPremium", "paywall", "bug|regression|inversion|broken"]
+    }
+  ]
+}

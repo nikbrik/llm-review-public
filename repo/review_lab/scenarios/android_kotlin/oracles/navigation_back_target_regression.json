@@ -1,0 +1,11 @@
+{
+  "case_id": "navigation_back_target_regression",
+  "expected_findings": [
+    {
+      "id": "detail_back_goes_root",
+      "title": "Back from detail goes to root instead of home",
+      "must_match": ["DETAIL|detail", "BACK|back", "ROOT|root", "HOME|home"]
+    }
+  ],
+  "forbidden_findings": []
+}

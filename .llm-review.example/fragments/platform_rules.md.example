@@ -1,0 +1,113 @@
+# Platform rules — Android / Kotlin (полный пример)
+
+Источники в bundle (скопировано для `.llm-review`):
+- `prompt_templates/fragments/kotlin_rules.md`
+- `prompt_templates/fragments/android_architecture_rules.md`
+- ограничения и чеклисты из single-пресетов `semantic.md`, `extreme.md`
+
+Скопируйте в **`.llm-review/fragments/platform_rules.md`** и адаптируйте.  
+Пока файла нет — достаточно `platform: android` (preset `platforms/default.md` в bundle).
+
+---
+
+## Kotlin — логика и условия
+
+### Null-безопасность
+
+- Не раздувай NPE без Java/platform types, reflection, unsafe cast.
+- `?.` для безопасного вызова; `!!` только при явном контракте «non-null».
+
+### Условия и флаги
+
+- Проверяй инверсию: `==` / `!=`, `isEmpty()` / `isNotEmpty()`, `isBlank()` / `isNotBlank()`, `in` / `!in`.
+- `true`-ветка и `else` не перепутаны; ранний `return` не ломает сценарий.
+- Feature flags: новый код за флагом — не перепутан ли флаг; консистентность во всех связанных местах; rollback при `false`.
+
+### Подозрительные паттерны
+
+```text
+if (hasAccess) { showDialog() }           # возможно инверсия
+if (isEnabled) { blockAccess() }          # возможно !isEnabled
+if (isPremium) { showPaywall() }          # возможно !isPremium
+return true при ошибке                    # возможно false
+if (condition) return false               # проверь ожидаемый return
+```
+
+### Строки
+
+- `.lowercase()` / `.uppercase()` — обе стороны в одном регистре.
+- `.trim()` для пользовательского ввода.
+- `equals(ignoreCase = true)` где нужно case-insensitive.
+
+### Ветвление
+
+- Для **2+ независимых флагов** — truth/decision table (все комбинации).
+- Трассировка: от точки входа до финального экрана/действия.
+
+---
+
+## Android — архитектура
+
+### Слои
+
+- **UI / Presentation** — Compose, ViewModel, UI state.
+- **Domain** — use cases, модели (без Android framework).
+- **Data** — репозитории, сеть, БД, DTO/mapping.
+
+Зависимости: **UI → Domain → Data**. Обратные запрещены.
+
+### Что проверять
+
+- UI не ходит в data layer напрямую.
+- ViewModel без `Context`, `Activity`, `Fragment`.
+- Use case без Android framework types.
+- DI изолирован в модулях.
+
+### Compose
+
+- State hoisting; события наверх.
+- Без тяжёлой работы в composables — `remember`, `derivedStateOf`, `LaunchedEffect`.
+- Flow: `collectAsState()` / `collectAsStateWithLifecycle()`.
+- `SideEffect` / `LaunchedEffect` без утечек.
+
+### Coroutines / Flow
+
+- `viewModelScope` в ViewModel; без глобальных scope в UI.
+- Flow с `catch`; не обрывать цепочку без обработки ошибок.
+- `StateFlow` — состояние, `SharedFlow` — one-shot events.
+- Без `runBlocking` в production.
+
+### DI (Hilt / Koin)
+
+- Явные модули; корректные scope (`Singleton`, `ActivityRetained`, …).
+
+### Навигация (Android)
+
+- Для `screenRouter.navigateTo`, deep links, смены экранов: сценарий пользователя → условия → финальный экран.
+- Вложенные `if` + feature flags — таблица истинности.
+
+### Доступ и entitlement
+
+- `hasAccess`, `isPremium`, `isAllowed`, `isEnabled`, paywall/content — кто должен получить доступ, кто заблокирован.
+
+---
+
+## Запреты ревью (из single-пресетов Android)
+
+- Импорты / `import` — не оценивать.
+- Папки `test/`, моки `*Mock*`, `*Fake*`, `*Stub*` — не как production.
+- Бойлерплейт: `@JsonClass(generateAdapter = true)`, параметры `@Inject constructor(...)` — не как баг.
+- **Moshi** сам по себе — не ревьюить, если diff не про сериализацию/контракт данных.
+- **NPE / null / nullable** в Kotlin — не как баг (кроме Java interop / unsafe cast).
+- Нейминг и константы — не как баги (кратко в подозрениях, если мешает логике).
+- Тестовые данные и окружения.
+- Придумывать код и ошибки вне diff/context.
+
+---
+
+## Проектные дополнения (замените на свои)
+
+- Модули: `feature-*` → `domain` / публичные API, без прямых `feature → feature`.
+- Deep links: один source of truth для route id (Compose vs XML).
+- Строки в `strings.xml`, не в UI-коде.
+- DTO не в domain без mapper; ошибки API → domain failures.

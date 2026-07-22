@@ -1,0 +1,11 @@
+{
+  "case_id": "flag_child_regression",
+  "expected_findings": [
+    {
+      "id": "premium_flag_off_paywall",
+      "title": "Premium users see paywall when experiment flag is off",
+      "must_match": ["premium|isPremium", "premiumExperimentEnabled|experiment", "paywall"]
+    }
+  ],
+  "forbidden_findings": []
+}

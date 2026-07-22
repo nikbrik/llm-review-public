@@ -1,0 +1,10 @@
+{
+  "$schema": "https://kilo.ai/schema/kilo.jsonc",
+  "instructions": [
+    ".kilocode/rules/00-llm-auto-review.md",
+    ".kilocode/rules/01-review-trust-boundary.md"
+  ],
+  "skills": {
+    "paths": [".kilo/skill", ".opencode/skills", ".agents/skills"]
+  }
+}

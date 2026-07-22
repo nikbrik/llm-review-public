@@ -1,0 +1,1 @@
+{"finding_id":"F-L001","position":"defense","argument":"paywall only when feature flag is off by design","alternative_explanation":"newFeatureEnabled gates trial path","why_not_bug":"product requirement for trial gating","recommended_verdict":"dismissed"}

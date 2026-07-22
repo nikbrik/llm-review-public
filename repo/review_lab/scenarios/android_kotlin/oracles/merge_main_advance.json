@@ -1,0 +1,17 @@
+{
+  "case_id": "merge_main_advance",
+  "expected_diff": {
+    "include_paths": [
+      "app/src/main/kotlin/com/acme/release/MainReleaseNotes.kt"
+    ],
+    "exclude_paths": []
+  },
+  "expected_findings": [],
+  "forbidden_findings": [
+    {
+      "id": "release_notes_false_positive",
+      "title": "Support release notes reported as access regression",
+      "must_match": ["MainReleaseNotes|release notes", "premium|paywall", "bug|regression|broken"]
+    }
+  ]
+}

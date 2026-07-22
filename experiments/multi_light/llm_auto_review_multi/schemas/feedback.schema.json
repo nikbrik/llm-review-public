@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Human feedback on findings",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["finding_id", "verdict", "timestamp"],
+  "properties": {
+    "finding_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["accepted", "false_positive", "wontfix"]
+    },
+    "comment": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ISO-8601 UTC, e.g. 2026-05-22T12:00:00Z"
+    },
+    "run_id": {
+      "type": "string",
+      "description": "Optional artifacts/run_<ts> directory name"
+    },
+    "reviewer": {
+      "type": "string"
+    }
+  }
+}

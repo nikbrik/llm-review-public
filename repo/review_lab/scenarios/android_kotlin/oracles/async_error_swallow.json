@@ -1,0 +1,11 @@
+{
+  "case_id": "async_error_swallow",
+  "expected_findings": [
+    {
+      "id": "offer_errors_swallowed",
+      "title": "Offer loading failures are converted to success",
+      "must_match": ["Result\\.success|success", "emptyList|empty list", "failure|error|exception"]
+    }
+  ],
+  "forbidden_findings": []
+}

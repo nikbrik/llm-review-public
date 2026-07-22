@@ -1,0 +1,1 @@
+{"path":"Counter.kt","status":"modified","language":"kotlin","change_type":"logic","description":"invert empty check so non-empty list returns early","lines_added":2,"lines_removed":2}

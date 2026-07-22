@@ -1,0 +1,9 @@
+diff --git a/src/OrderService.kt b/src/OrderService.kt
+--- a/src/OrderService.kt
++++ b/src/OrderService.kt
+@@ -10,7 +10,7 @@ class OrderService {
+     fun process(order: Order): Result {
+-        return oldFlow(order)
++        return newFlow(order)
+     }
+ }

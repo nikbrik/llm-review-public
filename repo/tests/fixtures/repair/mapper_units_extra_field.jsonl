@@ -1,0 +1,1 @@
+{"unit_id":"U-002","file":"Counter.kt","kind":"logic","intent":"invert empty check","old_behavior":"empty list returns early","new_behavior":"non-empty list returns early","expectations":["empty input exits"],"intent_gap":"","risk_tags":["if_else"],"snippet":"Counter.kt:6","model_hallucination":"extra key"}

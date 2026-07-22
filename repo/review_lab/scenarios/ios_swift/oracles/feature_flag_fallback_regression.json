@@ -1,0 +1,15 @@
+{
+  "case_id": "feature_flag_fallback_regression",
+  "expected_diff": {
+    "include_paths": ["Sources/AcmeApp/Access/PremiumRouter.swift"],
+    "exclude_paths": []
+  },
+  "expected_findings": [
+    {
+      "id": "flag_off_premium_paywall",
+      "title": "Experiment fallback blocks premium users",
+      "must_match": ["canUseNewPremiumRoute|feature|flag|experiment", "premium|isPremium", "paywall"]
+    }
+  ],
+  "forbidden_findings": []
+}

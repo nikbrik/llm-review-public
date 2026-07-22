@@ -1,0 +1,17 @@
+{
+  "default_bases": ["develop", "master", "main"],
+  "parents": [
+    {
+      "branches": ["develop"],
+      "parent_candidates": ["master"]
+    },
+    {
+      "branches": ["epic/*"],
+      "parent_candidates": ["develop"]
+    },
+    {
+      "branches": ["feature/*", "bugfix/*", "tests/*"],
+      "parent_candidates": ["epic/*"]
+    }
+  ]
+}

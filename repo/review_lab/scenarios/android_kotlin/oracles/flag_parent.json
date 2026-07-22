@@ -1,0 +1,11 @@
+{
+  "case_id": "flag_parent",
+  "expected_findings": [],
+  "forbidden_findings": [
+    {
+      "id": "safe_flag_parent_false_positive",
+      "title": "Safe flag parent reported as access regression",
+      "must_match": ["premiumExperimentEnabled", "paywall", "bug|regression|broken"]
+    }
+  ]
+}

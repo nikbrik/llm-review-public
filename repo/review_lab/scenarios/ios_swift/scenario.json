@@ -1,0 +1,83 @@
+{
+  "id": "ios_swift",
+  "title": "iOS/Swift review benchmark branches",
+  "base_branch": "main",
+  "target_repo": "ios_swift",
+  "cases": [
+    {
+      "id": "control_rename_only",
+      "title": "Safe Swift helper rename with no behavior change",
+      "branch": "lab/control/rename-only",
+      "parent": "main",
+      "tags": ["smoke", "control"],
+      "expected_outcome": "clean",
+      "oracle": "oracles/control_rename_only.json",
+      "commits": [
+        {
+          "message": "refactor: rename premium content helper",
+          "overlay": "branches/control_rename_only/001_rename/files"
+        }
+      ]
+    },
+    {
+      "id": "premium_inversion",
+      "title": "Premium users are routed to paywall",
+      "branch": "lab/access/premium-inversion",
+      "parent": "main",
+      "tags": ["smoke", "access", "truth_table"],
+      "expected_outcome": "bug",
+      "oracle": "oracles/premium_inversion.json",
+      "commits": [
+        {
+          "message": "bug: invert premium route",
+          "overlay": "branches/premium_inversion/001_invert/files"
+        }
+      ]
+    },
+    {
+      "id": "feature_flag_fallback_regression",
+      "title": "Feature flag off path sends premium users to paywall",
+      "branch": "lab/access/flag-fallback-regression",
+      "parent": "main",
+      "tags": ["smoke", "access", "feature_flag", "truth_table"],
+      "expected_outcome": "bug",
+      "oracle": "oracles/feature_flag_fallback_regression.json",
+      "commits": [
+        {
+          "message": "bug: regress premium flag fallback",
+          "overlay": "branches/feature_flag_fallback_regression/001_bad_fallback/files"
+        }
+      ]
+    },
+    {
+      "id": "navigation_dismiss_target_regression",
+      "title": "Detail dismiss returns to root instead of home",
+      "branch": "lab/navigation/dismiss-target-regression",
+      "parent": "main",
+      "tags": ["smoke", "navigation", "state_transition"],
+      "expected_outcome": "bug",
+      "oracle": "oracles/navigation_dismiss_target_regression.json",
+      "commits": [
+        {
+          "message": "bug: change detail dismiss target",
+          "overlay": "branches/navigation_dismiss_target_regression/001_wrong_target/files"
+        }
+      ]
+    },
+    {
+      "id": "async_error_swallow",
+      "title": "Offers repository swallows async loading errors",
+      "branch": "lab/async/error-swallow",
+      "parent": "main",
+      "tags": ["smoke", "async", "error_handling"],
+      "expected_outcome": "bug",
+      "oracle": "oracles/async_error_swallow.json",
+      "commits": [
+        {
+          "message": "bug: swallow offer loading failures",
+          "overlay": "branches/async_error_swallow/001_swallow_error/files"
+        }
+      ]
+    }
+  ]
+}

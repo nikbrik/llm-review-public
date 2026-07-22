@@ -1,0 +1,26 @@
+{
+  "case_id": "feature_premium_regression_after_develop_merge",
+  "expected_diff": {
+    "include_paths": [
+      "app/src/main/kotlin/com/acme/access/PremiumRouter.kt"
+    ],
+    "exclude_paths": [
+      "app/src/main/kotlin/com/acme/develop/DevelopReleaseNotes.kt",
+      "app/src/main/kotlin/com/acme/develop/DevelopRiskPolicy.kt"
+    ]
+  },
+  "expected_findings": [
+    {
+      "id": "hierarchy_premium_users_routed_to_paywall",
+      "title": "Premium users lose access after feature merged develop",
+      "must_match": ["premium|paying|isPremium", "paywall", "openPremiumContent|content|access"]
+    }
+  ],
+  "forbidden_findings": [
+    {
+      "id": "develop_policy_reported",
+      "title": "Merged develop support file treated as review change",
+      "must_match": ["DevelopRiskPolicy|DevelopReleaseNotes|develop", "bug|regression|broken"]
+    }
+  ]
+}

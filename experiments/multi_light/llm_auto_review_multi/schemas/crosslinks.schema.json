@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "crosslinks.schema.json",
+  "title": "Crosslinks",
+  "description": "Output-контракт агента Mapper — связи между unit_id",
+  "type": "object",
+  "additionalProperties": {
+    "type": "array",
+    "items": {
+      "type": "string",
+      "pattern": "^U-[0-9]{3}$"
+    }
+  }
+}

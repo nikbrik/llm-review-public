@@ -1,0 +1,17 @@
+{
+  "case_id": "merge_parent_advanced",
+  "expected_diff": {
+    "include_paths": [
+      "app/src/main/kotlin/com/acme/access/PremiumAnalyticsTracker.kt"
+    ],
+    "exclude_paths": []
+  },
+  "expected_findings": [],
+  "forbidden_findings": [
+    {
+      "id": "analytics_helper_false_positive",
+      "title": "Analytics helper reported as routing regression",
+      "must_match": ["PremiumAnalyticsTracker|analytics", "paywall|routing", "bug|regression|broken"]
+    }
+  ]
+}

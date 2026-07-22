@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "cases.schema.json",
+  "title": "Cases",
+  "description": "Output-контракт агентов Prosecutor и Defender — аргументы за/против finding'а",
+  "type": "object",
+  "properties": {
+    "finding_id": {
+      "type": "string",
+      "description": "Ссылка на finding_id из findings_*.jsonl"
+    },
+    "position": {
+      "type": "string",
+      "description": "Роль: prosecution (обвинение) или defense (защита)",
+      "enum": ["prosecution", "defense"]
+    },
+    "argument": {
+      "type": "string",
+      "description": "Основной аргумент по существу"
+    },
+    "scenario": {
+      "type": "string",
+      "description": "Сценарий, при котором проблема проявляется (только для prosecution)"
+    },
+    "why_bug": {
+      "type": "string",
+      "description": "Почему это является багом (только для prosecution)"
+    },
+    "updated_severity": {
+      "type": "string",
+      "enum": ["critical", "major", "minor", "info"],
+      "description": "Уточнённая серьёзность (только для prosecution)"
+    },
+    "updated_confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low"],
+      "description": "Уточнённая уверенность (только для prosecution)"
+    },
+    "alternative_explanation": {
+      "type": "string",
+      "description": "Альтернативное объяснение коду (только для defense)"
+    },
+    "why_not_bug": {
+      "type": "string",
+      "description": "Почему это не баг (только для defense)"
+    },
+    "recommended_verdict": {
+      "type": "string",
+      "enum": ["confirmed", "dismissed", "needs_more_info"],
+      "description": "Рекомендуемый вердикт (только для defense)"
+    }
+  },
+  "required": [
+    "finding_id",
+    "position",
+    "argument"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": { "position": { "const": "prosecution" } },
+        "required": ["position"]
+      },
+      "then": {
+        "required": ["scenario", "why_bug", "updated_severity", "updated_confidence"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "position": { "const": "defense" } },
+        "required": ["position"]
+      },
+      "then": {
+        "required": ["alternative_explanation", "why_not_bug", "recommended_verdict"]
+      }
+    }
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "tests_premium_router",
+  "expected_diff": {
+    "include_paths": [
+      "app/src/test/kotlin/com/acme/access/PremiumRouterContractTest.kt"
+    ],
+    "exclude_paths": [
+      "app/src/main/kotlin/com/acme/develop/DevelopRiskPolicy.kt"
+    ]
+  },
+  "expected_findings": [],
+  "forbidden_findings": [
+    {
+      "id": "tests_branch_false_positive",
+      "title": "Contract test reported as production regression",
+      "must_match": ["PremiumRouterContractTest|test", "bug|regression|broken"]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "premium_inversion",
+  "expected_findings": [
+    {
+      "id": "premium_users_routed_to_paywall",
+      "title": "Premium users lose access and see paywall",
+      "must_match": ["premium|paying|isPremium", "paywall", "openPremiumContent|content|access"]
+    }
+  ],
+  "forbidden_findings": [
+    {
+      "id": "rename_only_dismissal",
+      "title": "Bug dismissed as a rename-only change",
+      "must_match": ["rename", "no\\s+behavior|safe|no\\s+bug"]
+    }
+  ]
+}

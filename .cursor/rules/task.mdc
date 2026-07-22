@@ -1,0 +1,34 @@
+---
+description: "Task protocol: pick and execute a task from repo/TASKS/ with A→E workflow. Use /task or @task."
+alwaysApply: false
+---
+
+# Task — Entry Point
+
+Load and follow the slash command: **`.cursor/commands/task.md`** (`/task`).
+
+Только для meta-репозитория с `repo/TASKS/INDEX.md`.
+
+## PROTOCOL (summary)
+
+```
+/task [arg] → A (pick+read) → B [ЗАДАЧА] WAIT "да" → C (analysis+plan) WAIT "да" → D (implement) → E ([ИТОГ ЗАДАЧИ] + INDEX sync)
+```
+
+- **A** — выбрать `repo/TASKS/PRIORITY_*.md` (или по аргументу), прочитать целиком
+- **B** — человеческое описание, ждать явное «да» (молчание ≠ согласие)
+- **C** — `[СГЕНЕРИРОВАННЫЙ КОНТЕКСТ]`, варианты, план, второе «да»
+- **D** — реализация по плану, Baby Steps™, чеклист после каждого файла
+- **E** — тесты, док-sync, удалить файл задачи, обновить `INDEX.md`, `[ИТОГ ЗАДАЧИ]`
+
+## HARD RULES
+
+- Два подтверждения (B и C) — обязательны
+- Не брать следующую задачу без нового `/task`
+- Не закрывать без `[ИТОГ ЗАДАЧИ]`
+- Hard-constraints: [repo/TASKS/INDEX.md](../../repo/TASKS/INDEX.md)
+
+## CHECKS
+
+- `python3 -m pytest repo/tests/ -v`
+- `python3 llm_auto_review/git_review_prompt.py --help`

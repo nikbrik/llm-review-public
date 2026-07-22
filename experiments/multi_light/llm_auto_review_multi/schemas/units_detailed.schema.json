@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "units_detailed.schema.json",
+  "title": "Units Detailed",
+  "description": "Output-контракт агента Mapper — детализированные unit'ы изменений",
+  "type": "object",
+  "properties": {
+    "unit_id": {
+      "type": "string",
+      "description": "Уникальный идентификатор unit'а (напр. U-000, U-001)"
+    },
+    "file": {
+      "type": "string",
+      "description": "Имя файла, в котором произошло изменение, или __meta__ для U-000"
+    },
+    "lines_old": {
+      "type": "string",
+      "description": "Диапазон строк в старой версии (напр. '10-20')"
+    },
+    "lines_new": {
+      "type": "string",
+      "description": "Диапазон строк в новой версии (напр. '10-23')"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["meta", "logic", "arch", "naming", "ui", "config", "test", "other"],
+      "description": "Тип изменения"
+    },
+    "intent": {
+      "type": "string",
+      "description": "Описание намерения изменения человеческим языком"
+    },
+    "old_behavior": {
+      "type": "string",
+      "description": "Описание старого поведения"
+    },
+    "new_behavior": {
+      "type": "string",
+      "description": "Описание нового поведения"
+    },
+    "expectations": {
+      "type": "array",
+      "description": "Ожидания от изменения (какие постулаты должны соблюдаться)",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "intent_gap": {
+      "type": "string",
+      "description": "Описание несоответствия между intent и реализацией (если есть)"
+    },
+    "risk_tags": {
+      "type": "array",
+      "description": "Тэги рисков: access, if_else, feature_flag, navigation, concurrency, security, data_contract, truth_table_required (2+ условий — truth/decision table; 4+ vars + pairwise_table — ICT pairwise), pairwise_table, execution_trace_required, state_transition_required",
+      "items": {
+        "type": "string"
+      }
+    },
+    "snippet": {
+      "type": "string",
+      "description": "Кодовый сниппет, иллюстрирующий изменение"
+    },
+    "invariants": {
+      "type": "array",
+      "description": "Проверяемые инварианты — правила, которые должны оставаться истинными на любом пути выполнения (design-by-contract)",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "maxItems": 5
+    }
+  },
+  "required": [
+    "unit_id",
+    "file",
+    "kind",
+    "intent",
+    "old_behavior",
+    "new_behavior",
+    "expectations"
+  ],
+  "additionalProperties": false
+}

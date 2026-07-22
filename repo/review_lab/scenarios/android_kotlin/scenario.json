@@ -1,0 +1,183 @@
+{
+  "id": "android_kotlin",
+  "title": "Android/Kotlin review benchmark branches",
+  "base_branch": "main",
+  "target_repo": "android_kotlin",
+  "cases": [
+    {
+      "id": "control_rename_only",
+      "title": "Safe rename with no behavior change",
+      "branch": "lab/control/rename-only",
+      "parent": "main",
+      "tags": ["smoke", "control"],
+      "expected_outcome": "clean",
+      "oracle": "oracles/control_rename_only.json",
+      "commits": [
+        {
+          "message": "refactor: rename premium routing helper",
+          "overlay": "branches/control_rename_only/001_rename/files"
+        }
+      ]
+    },
+    {
+      "id": "premium_inversion",
+      "title": "Premium users are routed to paywall",
+      "branch": "lab/access/premium-inversion",
+      "parent": "main",
+      "tags": ["smoke", "access", "truth_table"],
+      "expected_outcome": "bug",
+      "oracle": "oracles/premium_inversion.json",
+      "commits": [
+        {
+          "message": "bug: invert premium route",
+          "overlay": "branches/premium_inversion/001_invert/files"
+        }
+      ]
+    },
+    {
+      "id": "flag_parent",
+      "title": "Safe feature flag parent branch",
+      "branch": "lab/access/flag-parent",
+      "parent": "main",
+      "tags": ["branch_graph", "control"],
+      "expected_outcome": "clean",
+      "oracle": "oracles/flag_parent.json",
+      "commits": [
+        {
+          "message": "feat: add premium experiment flag safely",
+          "overlay": "branches/flag_parent/001_add_flag/files"
+        }
+      ]
+    },
+    {
+      "id": "flag_child_regression",
+      "title": "Child branch regresses flag fallback",
+      "branch": "lab/access/flag-child-regression",
+      "parent": "lab/access/flag-parent",
+      "tags": ["smoke", "access", "branch_graph", "truth_table"],
+      "expected_outcome": "bug",
+      "oracle": "oracles/flag_child_regression.json",
+      "commits": [
+        {
+          "message": "bug: send premium users to paywall when experiment is off",
+          "overlay": "branches/flag_child_regression/001_bad_fallback/files"
+        }
+      ]
+    },
+    {
+      "id": "flag_child_ok",
+      "title": "Child branch keeps flag fallback correct",
+      "branch": "lab/access/flag-child-ok",
+      "parent": "lab/access/flag-parent",
+      "tags": ["branch_graph", "control"],
+      "expected_outcome": "clean",
+      "oracle": "oracles/flag_child_ok.json",
+      "commits": [
+        {
+          "message": "feat: add trial banner without changing premium fallback",
+          "overlay": "branches/flag_child_ok/001_trial_banner/files"
+        }
+      ]
+    },
+    {
+      "id": "navigation_back_target_regression",
+      "title": "Back from detail pops to root instead of home",
+      "branch": "lab/navigation/back-target-regression",
+      "parent": "main",
+      "tags": ["smoke", "navigation", "state_transition"],
+      "expected_outcome": "bug",
+      "oracle": "oracles/navigation_back_target_regression.json",
+      "commits": [
+        {
+          "message": "bug: change detail back target",
+          "overlay": "branches/navigation_back_target_regression/001_wrong_back/files"
+        }
+      ]
+    },
+    {
+      "id": "async_error_swallow",
+      "title": "Repository swallows loading errors",
+      "branch": "lab/async/error-swallow",
+      "parent": "main",
+      "tags": ["smoke", "coroutines", "error_handling"],
+      "expected_outcome": "bug",
+      "oracle": "oracles/async_error_swallow.json",
+      "commits": [
+        {
+          "message": "bug: swallow offer loading failures",
+          "overlay": "branches/async_error_swallow/001_swallow_error/files"
+        }
+      ]
+    },
+    {
+      "id": "merge_main_advance",
+      "title": "Support branch that advances mainline files",
+      "branch": "lab/merge/main-advance",
+      "parent": "main",
+      "tags": ["merge_support", "control"],
+      "expected_outcome": "clean",
+      "oracle": "oracles/merge_main_advance.json",
+      "commits": [
+        {
+          "message": "feat: add mainline release notes",
+          "overlay": "branches/merge_main_advance/001_release_notes/files"
+        }
+      ]
+    },
+    {
+      "id": "merge_main_advanced_regression",
+      "title": "Feature branch merges advanced mainline before review",
+      "branch": "lab/merge/main-advanced-regression",
+      "start": "main",
+      "parent": "lab/merge/main-advance",
+      "tags": ["smoke", "merge", "access", "truth_table"],
+      "expected_outcome": "bug",
+      "oracle": "oracles/merge_main_advanced_regression.json",
+      "commits": [
+        {
+          "message": "bug: invert premium route before main merge",
+          "overlay": "branches/merge_main_advanced_regression/001_invert/files"
+        },
+        {
+          "message": "merge mainline release notes",
+          "merge": "lab/merge/main-advance"
+        }
+      ]
+    },
+    {
+      "id": "merge_parent_advanced",
+      "title": "Support branch that advances feature parent",
+      "branch": "lab/merge/parent-advanced",
+      "parent": "lab/access/flag-parent",
+      "tags": ["merge_support", "branch_graph", "control"],
+      "expected_outcome": "clean",
+      "oracle": "oracles/merge_parent_advanced.json",
+      "commits": [
+        {
+          "message": "feat: add premium analytics helper",
+          "overlay": "branches/merge_parent_advanced/001_analytics/files"
+        }
+      ]
+    },
+    {
+      "id": "merge_child_regression_after_parent_merge",
+      "title": "Child branch merges advanced parent after regression",
+      "branch": "lab/merge/child-regression-after-parent-merge",
+      "start": "lab/access/flag-parent",
+      "parent": "lab/merge/parent-advanced",
+      "tags": ["smoke", "merge", "branch_graph", "access", "truth_table"],
+      "expected_outcome": "bug",
+      "oracle": "oracles/merge_child_regression_after_parent_merge.json",
+      "commits": [
+        {
+          "message": "bug: send premium users to paywall before parent merge",
+          "overlay": "branches/merge_child_regression_after_parent_merge/001_bad_fallback/files"
+        },
+        {
+          "message": "merge advanced premium parent",
+          "merge": "lab/merge/parent-advanced"
+        }
+      ]
+    }
+  ]
+}

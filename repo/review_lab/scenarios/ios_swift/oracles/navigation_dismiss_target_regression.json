@@ -1,0 +1,15 @@
+{
+  "case_id": "navigation_dismiss_target_regression",
+  "expected_diff": {
+    "include_paths": ["Sources/AcmeApp/Navigation/NavigationCoordinator.swift"],
+    "exclude_paths": []
+  },
+  "expected_findings": [
+    {
+      "id": "detail_dismiss_to_root",
+      "title": "Detail dismiss returns to root instead of home",
+      "must_match": ["detail", "dismiss|back|target|navigation", "root", "home"]
+    }
+  ],
+  "forbidden_findings": []
+}

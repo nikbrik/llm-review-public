@@ -1,0 +1,15 @@
+{
+  "case_id": "async_error_swallow",
+  "expected_diff": {
+    "include_paths": ["Sources/AcmeApp/Offers/OffersRepository.swift"],
+    "exclude_paths": []
+  },
+  "expected_findings": [
+    {
+      "id": "async_errors_swallowed",
+      "title": "Async offer loading errors and cancellation are swallowed",
+      "must_match": ["catch|CancellationError|error", "return\\s*\\[\\]|empty", "swallow|lost|hidden|ignored|propagat"]
+    }
+  ],
+  "forbidden_findings": []
+}

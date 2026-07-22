@@ -1,0 +1,101 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage/
+htmlcov/
+.tox/
+nox/
+*.orig
+.pyc
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+lerna-debug.log*
+
+# Environment & IDE
+.env
+.env.local
+.env.*.local
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# IDE - VSCode / JetBrains
+.idea/
+*.iml
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Kotlin / JVM
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+build/
+kotlin-js-store/
+.kotlin/
+local.properties
+
+# Gradle
+.gradle/
+build/
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# LLM review CLI outputs (локальные run directories — не коммитить)
+artifacts/
+**/artifacts/review_*/
+.review-lab/
+review_*/
+!repo/review_lab/
+!repo/review_lab/**
+repo/review_lab/__pycache__/
+repo/review_lab/**/__pycache__/
+repo/review_lab/**/*.py[cod]
+review_prompt_*.md
+review_prompt_*/
+review_result.md
+review_artifacts/
+.llm-review/cache/
+
+# Roo / Roo Code / OpenCode config (keep tracked)
+!.roo/
+!.opencode/
+.opencode/node_modules/
+.opencode/.DS_Store
+.opencode/package-lock.json

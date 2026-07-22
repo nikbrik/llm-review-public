@@ -1,0 +1,17 @@
+{
+  "case_id": "develop_foundation",
+  "expected_diff": {
+    "include_paths": [
+      "app/src/main/kotlin/com/acme/develop/DevelopReleaseNotes.kt"
+    ],
+    "exclude_paths": []
+  },
+  "expected_findings": [],
+  "forbidden_findings": [
+    {
+      "id": "develop_release_notes_false_positive",
+      "title": "Develop release notes reported as routing regression",
+      "must_match": ["DevelopReleaseNotes|release notes", "premium|paywall", "bug|regression|broken"]
+    }
+  ]
+}

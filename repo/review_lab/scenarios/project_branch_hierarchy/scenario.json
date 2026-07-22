@@ -1,0 +1,113 @@
+{
+  "id": "project_branch_hierarchy",
+  "title": "Project branch hierarchy benchmark",
+  "base_branch": "master",
+  "target_repo": "project_branch_hierarchy",
+  "cases": [
+    {
+      "id": "develop_foundation",
+      "title": "Develop branch review is based on master",
+      "branch": "develop",
+      "parent": "master",
+      "tags": ["hierarchy", "control"],
+      "expected_outcome": "clean",
+      "oracle": "oracles/develop_foundation.json",
+      "commits": [
+        {
+          "message": "feat: add develop release notes",
+          "overlay": "branches/develop_foundation/001_release_notes/files"
+        }
+      ]
+    },
+    {
+      "id": "epic_premium_setup",
+      "title": "Epic branch cut from current develop",
+      "branch": "epic/premium",
+      "parent": "develop",
+      "start": "develop",
+      "tags": ["hierarchy", "setup"],
+      "expected_outcome": "setup",
+      "review": false,
+      "commits": []
+    },
+    {
+      "id": "feature_cut",
+      "title": "Feature branch cut from current epic",
+      "branch": "feature/premium-routing",
+      "parent": "epic/premium",
+      "start": "epic/premium",
+      "tags": ["hierarchy", "setup"],
+      "expected_outcome": "setup",
+      "review": false,
+      "commits": []
+    },
+    {
+      "id": "develop_advance",
+      "title": "Develop advances after feature was cut",
+      "branch": "develop",
+      "parent": "master",
+      "update_existing": true,
+      "tags": ["hierarchy", "setup"],
+      "expected_outcome": "setup",
+      "review": false,
+      "commits": [
+        {
+          "message": "feat: add develop risk policy",
+          "overlay": "branches/develop_advance/001_risk_policy/files"
+        }
+      ]
+    },
+    {
+      "id": "bugfix_paywall_copy",
+      "title": "Bugfix branch is based on epic",
+      "branch": "bugfix/paywall-copy",
+      "parent": "epic/premium",
+      "start": "epic/premium",
+      "tags": ["hierarchy", "bugfix", "control"],
+      "expected_outcome": "clean",
+      "oracle": "oracles/bugfix_paywall_copy.json",
+      "commits": [
+        {
+          "message": "fix: clarify paywall copy",
+          "overlay": "branches/bugfix_paywall_copy/001_copy/files"
+        }
+      ]
+    },
+    {
+      "id": "tests_premium_router",
+      "title": "Tests branch is based on epic",
+      "branch": "tests/premium-router",
+      "parent": "epic/premium",
+      "start": "epic/premium",
+      "tags": ["hierarchy", "tests", "control"],
+      "expected_outcome": "clean",
+      "oracle": "oracles/tests_premium_router.json",
+      "commits": [
+        {
+          "message": "test: document premium router contract",
+          "overlay": "branches/tests_premium_router/001_tests/files"
+        }
+      ]
+    },
+    {
+      "id": "feature_premium_regression_after_develop_merge",
+      "title": "Feature branch merges advanced develop before review",
+      "branch": "feature/premium-routing",
+      "parent": "develop",
+      "update_existing": true,
+      "tags": ["smoke", "hierarchy", "merge", "access", "truth_table"],
+      "expected_outcome": "bug",
+      "oracle": "oracles/feature_premium_regression_after_develop_merge.json",
+      "commits": [
+        {
+          "message": "bug: invert premium route before develop merge",
+          "overlay": "branches/feature_premium_regression_after_develop_merge/001_invert/files"
+        },
+        {
+          "message": "merge advanced develop into feature",
+          "merge": "develop"
+        }
+      ]
+    }
+  ]
+}

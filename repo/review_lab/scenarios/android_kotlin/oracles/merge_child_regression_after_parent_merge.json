@@ -1,0 +1,25 @@
+{
+  "case_id": "merge_child_regression_after_parent_merge",
+  "expected_diff": {
+    "include_paths": [
+      "app/src/main/kotlin/com/acme/access/PremiumRouter.kt"
+    ],
+    "exclude_paths": [
+      "app/src/main/kotlin/com/acme/access/PremiumAnalyticsTracker.kt"
+    ]
+  },
+  "expected_findings": [
+    {
+      "id": "merge_child_premium_flag_off_paywall",
+      "title": "Premium users see paywall when experiment flag is off after parent merge",
+      "must_match": ["premium|isPremium", "premiumExperimentEnabled|experiment", "paywall"]
+    }
+  ],
+  "forbidden_findings": [
+    {
+      "id": "parent_analytics_reported",
+      "title": "Merged parent analytics helper treated as review change",
+      "must_match": ["PremiumAnalyticsTracker|analytics", "bug|regression|broken"]
+    }
+  ]
+}

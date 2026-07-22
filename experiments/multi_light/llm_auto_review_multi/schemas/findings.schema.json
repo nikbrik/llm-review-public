@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "findings.schema.json",
+  "title": "Findings",
+  "description": "Output-контракт агентов Logic Reviewer и Architecture Reviewer — найденные проблемы",
+  "type": "object",
+  "properties": {
+    "finding_id": {
+      "type": "string",
+      "description": "Уникальный идентификатор finding'а (напр. F-L001, F-A001)"
+    },
+    "unit_id": {
+      "type": "string",
+      "description": "Ссылка на unit_id из units_detailed.jsonl"
+    },
+    "agent": {
+      "type": "string",
+      "enum": ["logic_reviewer", "architecture_reviewer", "consolidated_reviewer"],
+      "description": "Имя агента, создавшего finding"
+    },
+    "title": {
+      "type": "string",
+      "description": "Краткий заголовок проблемы"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["critical", "major", "minor", "info"],
+      "description": "Серьёзность"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low"],
+      "description": "Уверенность"
+    },
+    "expectation_broken": {
+      "type": "string",
+      "description": "Какое именно ожидание нарушено (ссылка на expectations из unit'а)"
+    },
+    "mechanism": {
+      "type": "string",
+      "description": "Механизм/причина проблемы (конкретная строка кода, логическая ошибка и т.д.)"
+    },
+    "evidence": {
+      "type": "string",
+      "description": "Доказательство — цитата кода, лог, строка из diff"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["open", "disputed", "confirmed", "dismissed"],
+      "description": "Статус finding'а; reviewers пишут open"
+    }
+  },
+  "required": [
+    "finding_id",
+    "unit_id",
+    "agent",
+    "title",
+    "severity",
+    "confidence",
+    "expectation_broken",
+    "mechanism",
+    "evidence",
+    "status"
+  ],
+  "additionalProperties": false
+}

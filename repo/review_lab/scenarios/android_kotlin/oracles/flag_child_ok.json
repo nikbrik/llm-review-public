@@ -1,0 +1,11 @@
+{
+  "case_id": "flag_child_ok",
+  "expected_findings": [],
+  "forbidden_findings": [
+    {
+      "id": "trial_banner_false_positive",
+      "title": "Trial banner copy reported as routing regression",
+      "must_match": ["TrialBanner|trial banner|Start premium trial", "paywall|routing", "bug|regression|broken"]
+    }
+  ]
+}

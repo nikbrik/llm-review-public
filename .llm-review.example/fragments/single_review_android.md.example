@@ -1,0 +1,44 @@
+# Single-mode review — Android (справочник, не auto-load)
+
+Файл **не подставляется** автоматически. Single mode читает пресеты из bundle:
+
+| Пресет | Команда | Содержание |
+|--------|---------|------------|
+| `prompt` | `git_review_prompt.py` | Базовый ревью |
+| `semantic` | `-p semantic` | Ожидания → проверка → баги (Android/Kotlin) |
+| `adversarial` | `-p adversarial` | Как semantic + внутренний спор прокурор/адвокат |
+| `extreme` | `-p extreme` | Максимальная дотошность, навигация, 10+ багов |
+
+Этот файл — **копия Android-only правил** из `semantic` / `extreme` для документации команды или форка пресета в `prompt_templates/`.
+
+---
+
+## Запреты (как в single extreme / semantic)
+
+- NPE, null, nullable в Kotlin — не выводить как баг.
+- Импорты, test/, Moshi (без изменения контракта), `@Inject` params, boilerplate annotations.
+- Моки `*Mock*`, `*Fake*`, `*Stub*`, тестовые данные.
+- Нейминг и константы — не баги.
+- Только факты из diff + surrounding context + PR.
+
+---
+
+## Что искать (Android)
+
+1. **Инверсия условий** — `isEmpty`/`isNotEmpty`, `in`/`!in`, premium/paywall, access flags.
+2. **Таблица истинности** — обязательна при 2+ флагах.
+3. **Навигация** — `screenRouter.navigateTo`, deep links: сценарий → экран.
+4. **Feature flags** — полнота, rollback, не закрыли старый код флагом.
+5. **Строки** — lowercase/trim на обеих сторонах.
+6. **Старая логика** — восстановить удалённый код и сравнить с новым.
+
+---
+
+## Связь с `.llm-review/`
+
+| Режим | Конфиг |
+|-------|--------|
+| **Single** | `-p semantic` / `-p extreme` (bundle) |
+| **Multi architecture** | `.llm-review/platform` + опционально `fragments/platform_rules.md` |
+
+См. [platform_rules.md.example](platform_rules.md.example) для multi-agent architecture reviewer.
